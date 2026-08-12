@@ -1,0 +1,17 @@
+node_modules
+.next
+prisma/generated-client
+prisma/dev.db
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.gitattributes
+README.md
+AGENTS.md
+CLAUDE.md
+Dockerfile
+.dockerignore
+*.log
+server.log
