@@ -77,7 +77,7 @@ export default function OwnerPage() {
 
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
         <Col xs={12} sm={8} md={4}>
-          <Card><Statistic title="Facturado" value={r.totalFacturado} precision={2} prefix={<FileTextOutlined />} suffix="Bs" valueStyle={{ color: "#1677ff" }} /></Card>
+          <Card><Statistic title="Facturado" value={r.totalFacturado} precision={2} prefix={<FileTextOutlined />} suffix="Bs" valueStyle={{ color: "#dc2626" }} /></Card>
         </Col>
         <Col xs={12} sm={8} md={4}>
           <Card><Statistic title="Ingresos Taller" value={r.totalIngresosTaller} precision={2} prefix={<ShopOutlined />} suffix="Bs" valueStyle={{ color: "#52c41a" }} /></Card>
@@ -99,7 +99,7 @@ export default function OwnerPage() {
       <Title level={4}>Órdenes por Estado</Title>
       <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
         <Col xs={12} sm={6}><Card><Statistic title="Pendientes" value={estados.PENDIENTE || 0} valueStyle={{ color: "#faad14" }} /></Card></Col>
-        <Col xs={12} sm={6}><Card><Statistic title="En Proceso" value={estados.EN_PROCESO || 0} valueStyle={{ color: "#1677ff" }} /></Card></Col>
+        <Col xs={12} sm={6}><Card><Statistic title="En Proceso" value={estados.EN_PROCESO || 0} valueStyle={{ color: "#dc2626" }} /></Card></Col>
         <Col xs={12} sm={6}><Card><Statistic title="Completadas" value={estados.COMPLETADA || 0} valueStyle={{ color: "#52c41a" }} /></Card></Col>
         <Col xs={12} sm={6}><Card><Statistic title="Entregadas" value={estados.ENTREGADA || 0} /></Card></Col>
       </Row>

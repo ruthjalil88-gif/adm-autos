@@ -79,6 +79,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       selectedKeys={[pathname]}
       items={menuItems}
       onClick={({ key }) => onMenuClick(key)}
+      style={{ background: "#7f1d1d" }}
     />
   );
 
@@ -89,7 +90,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <Header
             style={{
               padding: "0 12px",
-              background: "#001529",
+              background: "#7f1d1d",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -106,17 +107,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 style={{ color: "#fff", fontSize: 18 }}
               />
               <Text strong style={{ color: "white", fontSize: 16 }}>
-                {collapsed ? "BT" : "BOLTOP"}
+                <img src="/boltop.jpeg" alt="BOLTOP" style={{ height: 52, objectFit: "contain" }} />
               </Text>
             </div>
             <Dropdown menu={userMenu} placement="bottomRight">
               <div style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
-                <Avatar size={28} icon={<UserOutlined />} style={{ background: "#1677ff" }} />
+                <Avatar size={28} icon={<UserOutlined />} style={{ background: "#dc2626" }} />
               </div>
             </Dropdown>
           </Header>
           <Drawer
-            title="BOLTOP"
+            title={<img src="/boltop.jpeg" alt="BOLTOP" style={{ height: 52, objectFit: "contain" }} />}
             placement="left"
             open={drawerOpen}
             onClose={() => setDrawerOpen(false)}
@@ -131,11 +132,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </>
       ) : (
         <>
-          <Sider trigger={null} collapsible collapsed={collapsed} theme="dark">
-            <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Text strong style={{ color: "white", fontSize: collapsed ? 14 : 18, whiteSpace: "nowrap" }}>
-                {collapsed ? "BT" : "BOLTOP"}
-              </Text>
+          <Sider trigger={null} collapsible collapsed={collapsed} theme="dark" style={{ background: "#7f1d1d" }}>
+            <div style={{ height: 80, display: "flex", alignItems: "center", justifyContent: "center", padding: collapsed ? 0 : "0 8px" }}>
+              <img
+                src="/boltop.jpeg"
+                alt="BOLTOP"
+                style={{ maxHeight: collapsed ? 36 : 60, maxWidth: "100%", objectFit: "contain" }}
+              />
             </div>
             {menuComponent}
           </Sider>
