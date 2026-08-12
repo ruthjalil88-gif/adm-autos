@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../prisma/generated-client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  email     String    @unique
+  password  String
+  rol       String    @default("OPERADOR")
+  activo    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Cliente {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  telefono  String?
+  email     String?
+  direccion String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  vehiculos Vehiculo[]
+}
+
+model Vehiculo {
+  id             Int       @id @default(autoincrement())
+  patente        String    @unique
+  marca          String
+  modelo         String
+  año            Int?
+  nroChasis     String?
+  clienteId      Int
+  cliente        Cliente   @relation(fields: [clienteId], references: [id])
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  ordenes        Orden[]
+}
+
+model Tecnico {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  telefono  String?
+  email     String?
+  especialidad String?
+  activo    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  ordenes   Orden[]
+}
+
+model Orden {
+  id            Int       @id @default(autoincrement())
+  numero        String    @unique
+  estado        String    @default("PENDIENTE")
+  descripcion   String?
+  diagnostico   String?
+  ingreso       DateTime  @default(now())
+  egreso        DateTime?
+  total         Float     @default(0)
+  facturado     Boolean   @default(false)
+  vehiculoId    Int
+  vehiculo      Vehiculo  @relation(fields: [vehiculoId], references: [id])
+  tecnicoId     Int?
+  tecnico       Tecnico?  @relation(fields: [tecnicoId], references: [id])
+  facturaId     Int?
+  factura       Factura?  @relation("OrdenFactura")
+  salidasMaterial SalidaMaterial[]
+  gastosExtra   GastoExtra[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model GastoExtra {
+  id          Int       @id @default(autoincrement())
+  ordenId     Int
+  orden       Orden     @relation(fields: [ordenId], references: [id])
+  motivo      String
+  costo       Float
+  createdAt   DateTime  @default(now())
+}
+
+model Factura {
+  id        Int       @id @default(autoincrement())
+  numero    String    @unique
+  fecha     DateTime  @default(now())
+  subtotal  Float     @default(0)
+  iva       Float     @default(0)
+  total     Float     @default(0)
+  estado    String    @default("EMITIDA")
+  ordenId   Int       @unique
+  orden     Orden     @relation("OrdenFactura", fields: [ordenId], references: [id])
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Material {
+  id            Int       @id @default(autoincrement())
+  nombre        String    @unique
+  precioUnitario Float    @default(0)
+  stockActual   Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  ingresos      IngresoMaterial[]
+  salidas       SalidaMaterial[]
+}
+
+model IngresoMaterial {
+  id          Int       @id @default(autoincrement())
+  materialId  Int
+  material    Material  @relation(fields: [materialId], references: [id])
+  cantidad    Int
+  precioUnitario Float  @default(0)
+  fecha       DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+}
+
+model SalidaMaterial {
+  id           Int       @id @default(autoincrement())
+  ordenId      Int
+  orden        Orden     @relation(fields: [ordenId], references: [id])
+  materialId   Int
+  material     Material  @relation(fields: [materialId], references: [id])
+  cantidad     Int
+  precioUnitario Float
+  createdAt    DateTime  @default(now())
+}
