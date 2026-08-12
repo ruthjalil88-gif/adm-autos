@@ -24,4 +24,4 @@ ENV NODE_ENV=production
 EXPOSE 3000
 
 # Create DB tables, seed initial data, then start
-CMD ["sh", "-c", "npx prisma db push --skip-generate && npm run seed && next start -p ${PORT:-3000}"]
+CMD ["sh", "-c", "npx prisma db push --skip-generate && npm run seed && npx next start -p ${PORT:-3000}"]
