@@ -52,7 +52,7 @@ export default function LoginPage() {
         }}
       >
         <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <Title level={2} style={{ marginBottom: 4 }}>ADM Autos</Title>
+          <Title level={2} style={{ marginBottom: 4 }}>BOLTOP</Title>
           <Title level={5} type="secondary" style={{ margin: 0 }}>
             Taller de Reparación
           </Title>

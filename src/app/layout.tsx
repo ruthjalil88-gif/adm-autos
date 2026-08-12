@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ADM Autos - Taller de Reparación",
+  title: "BOLTOP - Taller de Reparación",
   description: "Sistema de gestión para taller de reparación de vehículos",
 };
 

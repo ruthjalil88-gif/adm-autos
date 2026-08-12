@@ -106,7 +106,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 style={{ color: "#fff", fontSize: 18 }}
               />
               <Text strong style={{ color: "white", fontSize: 16 }}>
-                {collapsed ? "AA" : "ADM Autos"}
+                {collapsed ? "BT" : "BOLTOP"}
               </Text>
             </div>
             <Dropdown menu={userMenu} placement="bottomRight">
@@ -116,7 +116,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </Dropdown>
           </Header>
           <Drawer
-            title="ADM Autos"
+            title="BOLTOP"
             placement="left"
             open={drawerOpen}
             onClose={() => setDrawerOpen(false)}
@@ -134,7 +134,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <Sider trigger={null} collapsible collapsed={collapsed} theme="dark">
             <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Text strong style={{ color: "white", fontSize: collapsed ? 14 : 18, whiteSpace: "nowrap" }}>
-                {collapsed ? "AA" : "ADM Autos"}
+                {collapsed ? "BT" : "BOLTOP"}
               </Text>
             </div>
             {menuComponent}
